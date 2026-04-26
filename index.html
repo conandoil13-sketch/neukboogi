@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>늑북이런</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <p class="eyebrow">NUKEBOOK RUN</p>
+        <h1>늑북이런</h1>
+        <p class="hero-copy">
+          합정역에서 삼성역까지, 하나의 정해진 코스를 따라 달리는 러닝 앱 MVP
+        </p>
+      </section>
+
+      <section class="status-grid">
+        <article class="status-card">
+          <span class="status-label">코스</span>
+          <strong id="courseName">합정역 → 삼성역</strong>
+          <span id="courseDistance">거리 계산 중...</span>
+        </article>
+        <article class="status-card">
+          <span class="status-label">현재 상태</span>
+          <strong id="runState">대기 중</strong>
+          <span id="deviationState">GPS 권한을 허용하면 경로 판별 시작</span>
+        </article>
+        <article class="status-card">
+          <span class="status-label">진행률</span>
+          <strong id="progressValue">0%</strong>
+          <span id="paceHint">고정 코스 기준 위치를 계산합니다</span>
+        </article>
+      </section>
+
+      <section class="map-card">
+        <div class="map-header">
+          <div>
+            <p class="section-label">Fixed Route</p>
+            <h2>단일 러닝 코스</h2>
+          </div>
+          <div class="map-actions">
+            <button id="startSimulationButton" class="secondary-button">
+              시뮬레이션
+            </button>
+            <button id="startTrackingButton" class="primary-button">
+              러닝 시작
+            </button>
+          </div>
+        </div>
+        <div id="map" class="map-view"></div>
+        <div id="mapMessage" class="map-message"></div>
+      </section>
+
+      <section class="detail-grid">
+        <article class="detail-card">
+          <p class="section-label">GPS</p>
+          <h3>실시간 위치</h3>
+          <p id="locationSummary">아직 위치를 받지 않았습니다.</p>
+        </article>
+        <article class="detail-card">
+          <p class="section-label">Route Guard</p>
+          <h3>이탈 판정</h3>
+          <p id="routeGuardSummary">
+            기준 경로에서 60m 이상 벗어나면 이탈로 표시합니다.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
